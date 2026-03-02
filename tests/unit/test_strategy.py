@@ -16,14 +16,16 @@ def sample_data():
     np.random.seed(42)
     prices = 100 + np.cumsum(np.random.randn(100) * 2)
 
-    df = pd.DataFrame({
-        "date": dates,
-        "open": prices + np.random.randn(100) * 0.5,
-        "high": prices + np.abs(np.random.randn(100)),
-        "low": prices - np.abs(np.random.randn(100)),
-        "close": prices,
-        "volume": np.random.randint(1000000, 10000000, 100),
-    })
+    df = pd.DataFrame(
+        {
+            "date": dates,
+            "open": prices + np.random.randn(100) * 0.5,
+            "high": prices + np.abs(np.random.randn(100)),
+            "low": prices - np.abs(np.random.randn(100)),
+            "close": prices,
+            "volume": np.random.randint(1000000, 10000000, 100),
+        }
+    )
     return df
 
 

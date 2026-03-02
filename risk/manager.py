@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class RiskLimits:
     """Risk limits configuration."""
+
     max_position_size: float = 0.1
     stop_loss: float = 0.02
     take_profit: float = 0.05
@@ -17,6 +18,7 @@ class RiskLimits:
 
 class RiskLimitExceededError(Exception):
     """Raised when a trade exceeds risk limits."""
+
     pass
 
 

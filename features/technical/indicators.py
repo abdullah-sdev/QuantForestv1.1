@@ -1,6 +1,5 @@
 """Technical indicators for feature engineering."""
 
-
 import pandas as pd
 
 
@@ -83,7 +82,9 @@ def add_all_indicators(df: pd.DataFrame) -> pd.DataFrame:
     result["ema_26"] = calculate_ema(df["close"], 26)
     result["rsi_14"] = calculate_rsi(df["close"], 14)
     result["macd"], result["macd_signal"], result["macd_hist"] = calculate_macd(df["close"])
-    result["bb_upper"], result["bb_middle"], result["bb_lower"] = calculate_bollinger_bands(df["close"])
+    result["bb_upper"], result["bb_middle"], result["bb_lower"] = calculate_bollinger_bands(
+        df["close"]
+    )
     result["volatility_20"] = calculate_volatility(df["close"], 20)
     result["momentum_10"] = calculate_momentum(df["close"], 10)
     result["atr_14"] = calculate_atr(df["high"], df["low"], df["close"], 14)

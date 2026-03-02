@@ -76,11 +76,13 @@ def predict(symbol: str):
         df = pipeline.generate_features(symbol)
         prediction = model.predict(df.tail(1))[0]
         proba = model.predict_proba(df.tail(1))[0]
-        return jsonify({
-            "symbol": symbol,
-            "prediction": int(prediction),
-            "probability": proba.tolist(),
-        })
+        return jsonify(
+            {
+                "symbol": symbol,
+                "prediction": int(prediction),
+                "probability": proba.tolist(),
+            }
+        )
     except Exception as e:
         logger.error(f"Error predicting: {e}")
         return jsonify({"error": str(e)}), 400
@@ -93,11 +95,13 @@ def sma_crossover_signal(symbol: str):
         df = collector.fetch_historical(symbol)
         strategy = SMACrossoverStrategy(short_window=20, long_window=50)
         signal = strategy.generate_signal(df)
-        return jsonify({
-            "symbol": symbol,
-            "signal": signal.value,
-            "strategy": "SMA_Crossover",
-        })
+        return jsonify(
+            {
+                "symbol": symbol,
+                "signal": signal.value,
+                "strategy": "SMA_Crossover",
+            }
+        )
     except Exception as e:
         logger.error(f"Error generating signal: {e}")
         return jsonify({"error": str(e)}), 400
@@ -112,11 +116,13 @@ def hybrid_signal(symbol: str):
         df = pipeline.generate_features(symbol)
         strategy = HybridStrategy(model)
         signal = strategy.generate_signal(df)
-        return jsonify({
-            "symbol": symbol,
-            "signal": signal.value,
-            "strategy": "Hybrid",
-        })
+        return jsonify(
+            {
+                "symbol": symbol,
+                "signal": signal.value,
+                "strategy": "Hybrid",
+            }
+        )
     except Exception as e:
         logger.error(f"Error generating hybrid signal: {e}")
         return jsonify({"error": str(e)}), 400
@@ -125,12 +131,14 @@ def hybrid_signal(symbol: str):
 @app.route("/api/risk/limits", methods=["GET"])
 def get_risk_limits():
     """Get current risk limits."""
-    return jsonify({
-        "max_position_size": risk_manager.limits.max_position_size,
-        "stop_loss": risk_manager.limits.stop_loss,
-        "take_profit": risk_manager.limits.take_profit,
-        "max_drawdown": risk_manager.limits.max_drawdown,
-    })
+    return jsonify(
+        {
+            "max_position_size": risk_manager.limits.max_position_size,
+            "stop_loss": risk_manager.limits.stop_loss,
+            "take_profit": risk_manager.limits.take_profit,
+            "max_drawdown": risk_manager.limits.max_drawdown,
+        }
+    )
 
 
 @app.route("/api/risk/position-size", methods=["POST"])
@@ -174,14 +182,16 @@ def backtest():
         if position > 0:
             capital = position * df["close"].iloc[-1]
         returns = (capital - initial_capital) / initial_capital
-        return jsonify({
-            "symbol": symbol,
-            "initial_capital": initial_capital,
-            "final_capital": capital,
-            "returns": returns,
-            "num_trades": len(trades),
-            "trades": trades,
-        })
+        return jsonify(
+            {
+                "symbol": symbol,
+                "initial_capital": initial_capital,
+                "final_capital": capital,
+                "returns": returns,
+                "num_trades": len(trades),
+                "trades": trades,
+            }
+        )
     except Exception as e:
         logger.error(f"Error running backtest: {e}")
         return jsonify({"error": str(e)}), 400

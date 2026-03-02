@@ -9,6 +9,7 @@ import pandas as pd
 
 class Signal(Enum):
     """Trading signals."""
+
     BUY = "BUY"
     SELL = "SELL"
     HOLD = "HOLD"
@@ -32,4 +33,5 @@ class BaseStrategy(ABC):
 
 class InsufficientDataError(Exception):
     """Raised when there's insufficient data for analysis."""
+
     pass
